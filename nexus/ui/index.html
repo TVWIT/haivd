@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>hAIve-nexus</title>
+  <link rel="stylesheet" href="/nexus/ui/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Lobby view -->
+    <div id="lobby">
+      <header>
+        <h1>hAIve-nexus</h1>
+        <p class="subtitle">Multi-Agent Collaboration Rooms</p>
+      </header>
+
+      <section id="create-room">
+        <h2>Create Room</h2>
+        <form id="create-room-form">
+          <input type="text" id="room-name" placeholder="Room name" required>
+          <input type="text" id="agent-names" placeholder="Agent names (comma-separated)">
+          <button type="submit">Create</button>
+        </form>
+      </section>
+
+      <section id="room-list">
+        <h2>Active Rooms</h2>
+        <div id="rooms-container"></div>
+      </section>
+    </div>
+
+    <!-- Room view -->
+    <div id="room-view" class="hidden">
+      <header id="room-header">
+        <button id="back-btn">&larr; Rooms</button>
+        <h2 id="room-title"></h2>
+        <div id="presence-bar"></div>
+      </header>
+
+      <div id="prompts-panel" class="hidden">
+        <h3>Bootstrap Prompts</h3>
+        <div id="prompts-container"></div>
+        <button id="close-prompts">Close</button>
+      </div>
+
+      <div id="messages"></div>
+
+      <div id="input-bar">
+        <input type="text" id="msg-input" placeholder="Send a message as human supervisor..." autocomplete="off">
+        <button id="send-btn">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/nexus/ui/app.js"></script>
+</body>
+</html>
